@@ -9,6 +9,7 @@ export type ThemedViewProps = ViewProps & {
 
 export function ThemedView({ style, lightColor, darkColor, ...otherProps }: ThemedViewProps) {
   const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, 'background');
-
-  return <View style={[{ backgroundColor }, style]} {...otherProps} />;
+  // Filter out falsy/invalid style values
+  const styleArray = [ { backgroundColor }, ...(Array.isArray(style) ? style : [style]) ].filter(Boolean);
+  return <View style={styleArray} {...otherProps} />;
 }

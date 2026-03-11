@@ -17,17 +17,19 @@ export function ThemedText({
 }: ThemedTextProps) {
   const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
 
+  // Filter out falsy/invalid style values
+  const styleArray = [
+    { color },
+    type === 'default' ? styles.default : undefined,
+    type === 'title' ? styles.title : undefined,
+    type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
+    type === 'subtitle' ? styles.subtitle : undefined,
+    type === 'link' ? styles.link : undefined,
+    ...(Array.isArray(style) ? style : [style])
+  ].filter(Boolean);
   return (
     <Text
-      style={[
-        { color },
-        type === 'default' ? styles.default : undefined,
-        type === 'title' ? styles.title : undefined,
-        type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
-        type === 'subtitle' ? styles.subtitle : undefined,
-        type === 'link' ? styles.link : undefined,
-        style,
-      ]}
+      style={styleArray}
       {...rest}
     />
   );
